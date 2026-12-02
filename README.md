@@ -78,7 +78,13 @@ younger brother、younger sister。
 │   ├─ frontend/       網站前端（主頁、學習、測驗、個人檔案）
 │   └─ backend/        Express 後端；seed/ 為測驗題庫
 ├─ frontend_test/      鏡頭擷取測試頁
-└─ docs/               專題報告、實驗紀錄
+└─ docs/               實驗紀錄（變化紀錄.txt、資料紀錄.txt）
 ```
 
 不上傳 GitHub：`video/`（原始影片）、`data_npy/`、`npy/*.npy`（皆可由程式重新產生）、其他實驗模型。
+
+## 素材來源聲明
+
+`web/frontend/img/stage1~5/` 中的手語示範 GIF 擷取自網路上公開的手語教學影片，
+著作權屬原作者所有，本專案僅作為畢業專題之學術與教學展示用途，不作任何商業使用。
+如有侵權疑慮請來信或開 issue 告知，將立即移除。

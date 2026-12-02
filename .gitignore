@@ -12,6 +12,11 @@ model/1217/*
 # ===== 文件 / 媒體 =====
 docs/*.mp4
 docs/事先準備.docx
+# 專題報告內含個人聯絡資料，不公開
+docs/需繳交文件/
+docs/*.pdf
+docs/*.doc
+docs/*.docx
 
 # ===== 暫存 / 個人設定 =====
 scripts/test.py
