@@ -33,7 +33,7 @@ CORS(app)#CORS(app, resources={r"/predict": {"origins": "*"}})
 
 #模型啟用
 try:
-    model = tf.keras.models.load_model("10.31.2.keras")
+    model = tf.keras.models.load_model("model/1217/best_gru_model.keras")
     logging.info("TensorFlow 模型載入成功。")
 except Exception as e:
     logging.error(f"模型載入失敗: {e}")
@@ -79,15 +79,43 @@ def normalize_length(seq, target_len=30):
         return seq[idx]
 
 def calc_displacement(seq, mode):
-    '''位移'''
+    #找到第一個有效幀 (非全零)
+    valid_mask = seq.sum(axis=1) != 0
+    if not valid_mask.any():
+        # 整段影片都沒抓到手 回傳全零
+        return np.zeros_like(seq)
+    
+    first_valid_idx = np.where(valid_mask)[0][0]
+    first_valid_frame = seq[first_valid_idx]
+    
     if mode == "frame":
         disp = np.diff(seq, axis=0)#沿frame計算差值(這裡會沒有第一行)
         disp = np.vstack([np.zeros((1, seq.shape[1])), disp])#vstack縱向堆疊
+        invalid_transition = ~(valid_mask & np.roll(valid_mask, 1)) # mask & mask往後平移一格
+        disp[invalid_transition] = 0
     elif mode == "first":
-        disp = seq - seq[0]
+        # disp = seq - seq[0]
+        # 相對於第一個有效幀
+        disp = seq - first_valid_frame
+        disp[~valid_mask] = 0
     else:
         raise ValueError("mode must be 'frame' or 'first'")
     return disp
+
+def select_keypoints_both_hands(seq, idx_list):
+    """
+    seq: (T, 126)  # left(63) + right(63)
+    idx_list: list of landmark indices (0~20)
+
+    return: (T, len(idx_list) * 3 * 2)
+    """
+    selected = []
+    for i in idx_list:
+        # left hand
+        selected.append(seq[:, i*3:(i+1)*3])
+        # right hand
+        selected.append(seq[:, (21+i)*3:(21+i+1)*3])
+    return np.concatenate(selected, axis=1)
 
 @app.route('/predict',methods=["POST"])
 def predict():
@@ -112,8 +140,15 @@ def predict():
         right_rel = normalize_hand(both_hand_nlength[:, 63:].reshape(-1, 21, 3))
         both_rel = np.concatenate([left_rel, right_rel], axis=1) # (30, 126)
         # 算位移
-        disp_frame = calc_displacement(both_hand_nlength,mode = "frame")
-        disp_first = calc_displacement(both_hand_nlength, mode="first")
+        #處理絕對位移
+        KEYPOINT_IDX = [0, 9, 4, 8, 12, 16, 20]
+        # 只取關鍵節點的絕對座標
+        key_abs = select_keypoints_both_hands(
+            both_hand_nlength,
+            KEYPOINT_IDX
+        )
+        disp_frame = calc_displacement(key_abs, mode="frame")
+        disp_first = calc_displacement(key_abs, mode="first")
 
         X_combined = np.concatenate([both_rel, disp_frame, disp_first], axis=1)
         X_combined = np.expand_dims(X_combined, axis=0)  # (1, frame_len, features)??
@@ -134,7 +169,7 @@ def predict():
         else:
             chinese_label = UNKNOWN_LABEL # "未知詞彙"
             english_label = "unknown"
-
+        print(chinese_label)
         result = {
             "label": chinese_label,     #中文意思
             "english_label": english_label, #英文意思

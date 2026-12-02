@@ -1,16 +1,22 @@
-src想重新整理程式碼/
-video_save/
+# ===== 原始影片 / 可由程式重新產生的中間資料（體積大，不上傳）=====
 video/
-存完整動作的/
-文章/
+data_npy/
+npy/*.npy
+
+# ===== 模型：只保留最終部署版本，其餘實驗模型不上傳 =====
+model/*
+!model/1217/
+model/1217/*
+!model/1217/best_gru_model.keras
+
+# ===== 文件 / 媒體 =====
+docs/*.mp4
+docs/事先準備.docx
+
+# ===== 暫存 / 個人設定 =====
 scripts/test.py
-網站/
-model/
-npy/x.npy
-TSL_mediapipe_clean/
-hand_sign_model.pkl
-hand_sign_scaler.pkl
-others/
-030.js
-10.31.keras
-10.31.2.keras
+.vscode/
+__pycache__/
+*.pyc
+*.zip
+~$*

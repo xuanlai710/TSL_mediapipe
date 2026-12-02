@@ -72,17 +72,40 @@ def normalize_length(seq, target_len=30):
 
 '''位移'''
 def calc_displacement(seq, mode):
+    #找到第一個有效幀 (非全零)
+    valid_mask = seq.sum(axis=1) != 0
+    '''
+    valid_mask 是一個 布林陣列，shape = (num_frames,)
+    False：該 frame 是全 0
+    True：該 frame 有有效手部資料
+    '''
+    if not valid_mask.any():
+        # 整段影片都沒抓到手 回傳全零
+        return np.zeros_like(seq)
+    
+    first_valid_idx = np.where(valid_mask)[0][0]
+    first_valid_frame = seq[first_valid_idx]
+    
     if mode == "frame":
         disp = np.diff(seq, axis=0)#沿frame計算差值(這裡會沒有第一行)
         disp = np.vstack([np.zeros((1, seq.shape[1])), disp])#vstack縱向堆疊
+        '''
+        0 → 有手（手突然出現）
+        有手 → 0（手突然消失）
+        0 → 0（補零到補零）'''
+        invalid_transition = ~(valid_mask & np.roll(valid_mask, 1)) # mask & mask往後平移一格
+        disp[invalid_transition] = 0
     elif mode == "first":
-        disp = seq - seq[0]
+        # disp = seq - seq[0]
+        # 相對於第一個有效幀
+        disp = seq - first_valid_frame
+        disp[~valid_mask] = 0
     else:
         raise ValueError("mode must be 'frame' or 'first'")
     return disp
 
 '''時間序列做增強（拉伸或壓縮）'''
-def time_warp(seq, target_len=30, min_scale=0.8, max_scale=1.2):
+def time_warp(seq, target_len=30, min_scale=0.9, max_scale=1.1):
     # seq: (frame_len, feature_dim)
     # min_scale, max_scale: 縮放比例範圍
     scale = np.random.uniform(min_scale, max_scale)
@@ -94,7 +117,7 @@ def time_warp(seq, target_len=30, min_scale=0.8, max_scale=1.2):
     seq_scaled = normalize_length(seq_scaled,target_len)#'''
     return np.array(seq_scaled)
 
-def random_frame_dropout(seq, drop_prob=0.1, target_len=30, min_keep_ratio=0.3):
+def random_frame_dropout(seq, drop_prob=0.1, target_len=30, min_keep_ratio=0.8):
     """
     隨機丟掉一些 frame，「隨機缺失」的增強
     min_keep_ratio: 至少保留的比例，避免只剩太少幀
@@ -113,22 +136,50 @@ def random_frame_dropout(seq, drop_prob=0.1, target_len=30, min_keep_ratio=0.3):
 def mirror_landmarks(seq):
     '''seq = both_rel_fix + disp_frame + disp_first 
     做鏡射，x軸會變-x(v)
-    再將左右手欄位交換(忘記做)
+    再將左右手欄位交換(已修改!)
     '''
     seq_mirror = seq.copy()#用seq會直接改變傳入的seq
-    seq_mirror[:,0::3] *= -1#所有的x軸都要翻
+    rel = seq_mirror[:, :126]
+    rel = rel.reshape(len(seq_mirror), 2, 21, 3)#左右手 21個節點 每個節點有3個數據
+    # x 軸反轉  # 所有 frame、所有手、所有點的 x
+    rel[..., 0] *= -1
+    # 左右手交換
+    rel = rel[:, ::-1, :, :]
+    rel = rel.reshape(len(seq_mirror), 126)
 
-    # block_size = 126
-    # half = 63
-    # n_blocks = seq_mirror.shape[1] // block_size  # 這裡應該是 3
-    for b in range(3):
-        s = b * 126
-        left = seq_mirror[:, s:s+63].copy()
-        right = seq_mirror[:, s+63:s+126].copy()
-        seq_mirror[:, s:s+63] = right
-        seq_mirror[:, s+63:s+126] = left
+    disp_f = seq_mirror[:, 126:168]   # 42
+    disp_f = disp_f.reshape(len(seq_mirror), 2, 7, 3)
+    disp_f[..., 0] *= -1
+    disp_f = disp_f[:, ::-1, :, :]
+    disp_f = disp_f.reshape(len(seq_mirror), 42)
 
-    return seq_mirror
+    disp_0 = seq_mirror[:, 168:210]
+    disp_0 = disp_0.reshape(len(seq_mirror), 2, 7, 3)
+    disp_0[..., 0] *= -1
+    disp_0 = disp_0[:, ::-1, :, :]
+    disp_0 = disp_0.reshape(len(seq_mirror), 42)
+    # for b in range(3):
+    #     s = b * 126
+    #     left = seq_mirror[:, s:s+63].copy()
+    #     right = seq_mirror[:, s+63:s+126].copy()
+    #     seq_mirror[:, s:s+63] = right
+    #     seq_mirror[:, s+63:s+126] = left
+    return np.concatenate([rel, disp_f, disp_0], axis=1)
+
+def select_keypoints_both_hands(seq, idx_list):
+    """
+    seq: (T, 126)  # left(63) + right(63)
+    idx_list: list of landmark indices (0~20)
+
+    return: (T, len(idx_list) * 3 * 2)
+    """
+    selected = []
+    for i in idx_list:
+        # left hand
+        selected.append(seq[:, i*3:(i+1)*3])
+        # right hand
+        selected.append(seq[:, (21+i)*3:(21+i+1)*3])
+    return np.concatenate(selected, axis=1)
 #------------------------------------------------------------------------------------
 
 #   建立 CSV 標題列
@@ -153,7 +204,7 @@ for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(vid
     os.makedirs(label_name_npy, exist_ok=True)
 
     for filename in os.listdir(label_path):#(1) videos/裡面的資料夾 裡面的檔案
-        if not filename.endswith(('.mp4', '.avi', '.mov','png')):#用于判断字符串是否以指定后缀结尾
+        if not filename.endswith(('.mp4', '.avi', '.mov','.png','.jpg', '.jpeg')):#用于判断字符串是否以指定后缀结尾
             continue
 
         #輸出CSV檔名用影片名
@@ -208,7 +259,9 @@ for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(vid
                                 else:
                                     righthand = coords
                         else:
-                            continue
+                            continue    
+                        #沒偵測到手就 continue，不寫該 frame
+                        #continue 導致 frame_idx 不連續
 
                         #組合row
                         row = [frame_idx]
@@ -258,47 +311,46 @@ for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(vid
         else:
             print(f"skip: {filename}")
             continue
-        
+        is_image = os.path.splitext(filename)[1].lower() in ['.jpg', '.jpeg', '.png']
         #讀出絕對座標
         df = pd.read_csv(output_csv)
         left_hand = df.iloc[:,1:64].to_numpy()#all row的1-63col
         right_hand = df.iloc[:,64:].to_numpy()#64-最後 col
         both_hand = np.concatenate([left_hand, right_hand], axis=1)
-        both_hand_nlength = np.array(normalize_length(both_hand,frame_len))#絕對座標雙手np
+        both_hand_nlength = np.array(normalize_length(both_hand,frame_len))#絕對座標雙手np並正規化時長，後面用這資料的會在同一個時間軸上
 
         #處理相對座標並轉成npy儲存------
         # print(both_hand_nlength.shape[1])
         left_rel = normalize_hand(both_hand_nlength[:, :63].reshape(-1, 21, 3))
         right_rel = normalize_hand(both_hand_nlength[:, 63:].reshape(-1, 21, 3))
         both_rel = np.concatenate([left_rel, right_rel], axis=1)#完整相對座標
-        # print(output_csv)
+
         #處理絕對位移
-        
-        # displacement 特徵
-        disp_frame = calc_displacement(both_hand_nlength, mode="frame")
-        disp_first = calc_displacement(both_hand_nlength, mode="first")
+        KEYPOINT_IDX = [0, 9, 4, 8, 12, 16, 20]
+        # 只取關鍵節點的絕對座標
+        key_abs = select_keypoints_both_hands(
+            both_hand_nlength,
+            KEYPOINT_IDX
+        )
+        disp_frame = calc_displacement(key_abs, mode="frame")
+        disp_first = calc_displacement(key_abs, mode="first")
         #若要減少節點數，可以把輸入改成選擇過節點後的both_hand_fix做輸入-----------------
 
         X_combined = np.concatenate([both_rel, disp_frame, disp_first], axis=1)
 
         # 存檔
-
-        group_id = os.path.splitext(filename)[0]
         np.save(output_npy, X_combined)#綜合擺放中
-        groups.append(group_id)
+        #資料加強之鏡射
         seq_mirror = mirror_landmarks(X_combined)
         np.save(output_npy.replace(".npy", "_mirror.npy"), seq_mirror)
-        groups.append(group_id)
-        # 存時間拉伸
-        seq_time = time_warp(X_combined, frame_len)
-        np.save(output_npy.replace(".npy", "_timewarp.npy"), seq_time)
-        groups.append(group_id) 
-        # 存隨機丟幀
-        seq_dropout = random_frame_dropout(X_combined, drop_prob=0.15, target_len=frame_len)
-        np.save(output_npy.replace(".npy", "_drop.npy"), seq_dropout)
-        groups.append(group_id)
-        print(group_id)
+        if not is_image:
+            # === 如果是影片 (Video) ===
+            # 存時間拉伸
+            seq_time = time_warp(X_combined, frame_len)
+            np.save(output_npy.replace(".npy", "_timewarp.npy"), seq_time)
+            # 存隨機丟幀
+            seq_dropout = random_frame_dropout(X_combined, drop_prob=0.1, target_len=frame_len)
+            np.save(output_npy.replace(".npy", "_drop.npy"), seq_dropout)
 
-np.save(os.path.join("npy", "groups.npy"), np.array(groups))
-print("All groups saved:", len(groups))
+# print("All groups saved:", len(groups))
 print("finish")

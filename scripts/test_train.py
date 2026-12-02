@@ -1,7 +1,7 @@
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense, Dropout, Masking
+from tensorflow.keras.layers import LSTM, Dense, Dropout, Masking, Conv1D, SimpleRNN, GRU
 from tensorflow.keras.utils import to_categorical
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, classification_report
 from sklearn.model_selection import train_test_split
@@ -34,23 +34,21 @@ y_test_cat = to_categorical(y_test, num_classes)
 
 # --- 建立模型 ---
 model = Sequential([
-
-    # Conv1D(64, kernel_size=5, activation='relu', padding='same'),
-    # Dropout(0.3),
-    # LSTM(64, return_sequences=True),
-    # Dropout(0.4),
+    # Masking(mask_value=0., input_shape=(X.shape[1], X.shape[2])),
+    # LSTM(32, return_sequences=True),#
+    # Dropout(0.5),
     # LSTM(32),
-    # Dense(32, activation='tanh'),
+    # Dropout(0.5),
+    # Dense(32, activation='tanh'),#relu 目前結果都差不多
     # Dense(num_classes, activation='softmax')
     Masking(mask_value=0., input_shape=(X.shape[1], X.shape[2])),
-    LSTM(32, return_sequences=True),#
-    Dropout(0.5),
-    LSTM(32),
-    Dropout(0.5),
-    Dense(32, activation='tanh'),#relu 目前結果都差不多
+    GRU(64, return_sequences=True), # GRU 層
+    Dropout(0.4),
+    GRU(64),
+    Dropout(0.4),
+    Dense(64, activation='tanh'),
     Dense(num_classes, activation='softmax')
 ])
-
 model.compile(optimizer='adam',
               loss='categorical_crossentropy',
               metrics=['accuracy'])
@@ -65,7 +63,7 @@ early_stop = EarlyStopping(
 
 # --- ModelCheckpoint (自動存最佳模型) ---
 checkpoint = ModelCheckpoint(
-    "best_sign_model.keras", # 最佳模型檔案名稱
+    "change_move1216.keras", # 最佳模型檔案名稱
     monitor="val_loss",      # 監控驗證集的 loss
     save_best_only=True,     # 只存最好的
     verbose=1
@@ -77,7 +75,8 @@ history = model.fit(
     validation_data=(X_val, y_val_cat),
     epochs=50,       # 可以設比較大，EarlyStopping會自動停
     batch_size=8,
-    callbacks=[early_stop, checkpoint]  # 早停,自動存最佳模型
+    callbacks=[early_stop, checkpoint],  # 早停,自動存最佳模型
+    verbose=2
 )
 
 #CSVLogger，用來記錄訓練過程中，每一個週期的評估指標，並將其儲存成檔案
