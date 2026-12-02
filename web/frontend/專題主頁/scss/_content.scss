@@ -1,0 +1,47 @@
+.banner{
+    background-color: rgba($urprimary, 0.2);
+    padding-bottom: 50px;
+    padding-top: 50px;
+    img{
+        width: 100%;
+        height: 400px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.5);
+    }
+    
+}
+
+.content{
+    background-color: rgba($urprimary, 0.2);
+
+    .con_list{
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 1px;
+
+	
+        .con_pic{
+            display: flex;
+            margin: 20px;
+            margin-bottom: 100px;
+
+            box-shadow:0 2px 5px rgba(0,0,0,0.5);
+            background-color: $urlcolor-bg;
+            .con_p{
+                margin: 20px; 
+
+                h1,h2{
+                    font-size: 20px;
+                    font-family:verdana;
+                    line-height:1.5;
+                    color: $ursecondary;
+                }
+                p{
+                    font-family:verdana;
+                    line-height:1.5;
+                    padding-bottom: 20px;
+                    color: $urtext;
+                }
+            }
+        }
+    }
+}

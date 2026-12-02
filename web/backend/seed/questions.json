@@ -1,0 +1,679 @@
+[
+  {
+    "type": "gifSelect",
+    "stage": "1",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage1/dad.gif",
+    "correctAnswer": "爸爸",
+    "options": [
+      {
+        "text": "爸爸"
+      },
+      {
+        "text": "媽媽"
+      },
+      {
+        "text": "哥哥"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "1",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage1/bro.gif",
+    "correctAnswer": "哥哥",
+    "options": [
+      {
+        "text": "爸爸"
+      },
+      {
+        "text": "媽媽"
+      },
+      {
+        "text": "哥哥"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "1",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage1/mom.gif",
+    "correctAnswer": "媽媽",
+    "options": [
+      {
+        "text": "爸爸"
+      },
+      {
+        "text": "媽媽"
+      },
+      {
+        "text": "哥哥"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "1",
+    "questionText": " 爸爸",
+    "correctAnswer": "爸爸",
+    "options": [
+      {
+        "text": "爸爸",
+        "image": "../img/stage1/爸爸.png"
+      },
+      {
+        "text": "媽媽",
+        "image": "../img/stage1/媽媽.png"
+      },
+      {
+        "text": "哥哥",
+        "image": "../img/stage1/哥哥.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "1",
+    "questionText": " 媽媽",
+    "correctAnswer": "媽媽",
+    "mediaUrl": null,
+    "options": [
+      {
+        "text": "哥哥",
+        "image": "../img/stage1/哥哥.png"
+      },
+      {
+        "text": "爸爸",
+        "image": "../img/stage1/爸爸.png"
+      },
+      {
+        "text": "媽媽",
+        "image": "../img/stage1/媽媽.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "1",
+    "questionText": " 哥哥",
+    "correctAnswer": "哥哥",
+    "mediaUrl": null,
+    "options": [
+      {
+        "text": "媽媽",
+        "image": "../img/stage1/媽媽.png"
+      },
+      {
+        "text": "哥哥",
+        "image": "../img/stage1/哥哥.png"
+      },
+      {
+        "text": "爸爸",
+        "image": "../img/stage1/爸爸.png"
+      }
+    ]
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "1",
+    "questionText": "手語實作",
+    "correctAnswer": "爸爸",
+    "targetWord": "爸爸"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "1",
+    "questionText": "手語實作",
+    "correctAnswer": "媽媽",
+    "targetWord": "媽媽"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "1",
+    "questionText": "手語實作",
+    "correctAnswer": "哥哥",
+    "targetWord": "哥哥"
+  },
+  {
+    "type": "gifSelect",
+    "stage": "2",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage2/oldsis.gif",
+    "correctAnswer": "姐姐",
+    "options": [
+      {
+        "text": "姐姐"
+      },
+      {
+        "text": "弟弟"
+      },
+      {
+        "text": "妹妹"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "2",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage2/yunbro.gif",
+    "correctAnswer": "弟弟",
+    "options": [
+      {
+        "text": "姐姐"
+      },
+      {
+        "text": "弟弟"
+      },
+      {
+        "text": "妹妹"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "2",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage2/yunsis.gif",
+    "correctAnswer": "妹妹",
+    "options": [
+      {
+        "text": "姐姐"
+      },
+      {
+        "text": "弟弟"
+      },
+      {
+        "text": "妹妹"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "2",
+    "questionText": " 姐姐",
+    "correctAnswer": "姐姐",
+    "options": [
+      {
+        "text": "姐姐",
+        "image": "../img/stage2/姐姐.png"
+      },
+      {
+        "text": "弟弟",
+        "image": "../img/stage2/弟弟.png"
+      },
+      {
+        "text": "妹妹",
+        "image": "../img/stage2/妹妹.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "2",
+    "questionText": " 弟弟",
+    "correctAnswer": "弟弟",
+    "options": [
+      {
+        "text": "姐姐",
+        "image": "../img/stage2/姐姐.png"
+      },
+      {
+        "text": "弟弟",
+        "image": "../img/stage2/弟弟.png"
+      },
+      {
+        "text": "妹妹",
+        "image": "../img/stage2/妹妹.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "2",
+    "questionText": " 妹妹",
+    "correctAnswer": "妹妹",
+    "options": [
+      {
+        "text": "姐姐",
+        "image": "../img/stage2/姐姐.png"
+      },
+      {
+        "text": "弟弟",
+        "image": "../img/stage2/弟弟.png"
+      },
+      {
+        "text": "妹妹",
+        "image": "../img/stage2/妹妹.png"
+      }
+    ]
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "2",
+    "questionText": "手語實作",
+    "correctAnswer": "姊姊",
+    "targetWord": "姊姊"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "2",
+    "questionText": "手語實作",
+    "correctAnswer": "弟弟",
+    "targetWord": "弟弟"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "2",
+    "questionText": "手語實作",
+    "correctAnswer": "妹妹",
+    "targetWord": "妹妹"
+  },
+  {
+    "type": "gifSelect",
+    "stage": "3",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage3/sorry.gif",
+    "correctAnswer": "對不起",
+    "options": [
+      {
+        "text": "早安"
+      },
+      {
+        "text": "謝謝"
+      },
+      {
+        "text": "對不起"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "3",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage3/GM.gif",
+    "correctAnswer": "早安",
+    "options": [
+      {
+        "text": "對不起"
+      },
+      {
+        "text": "謝謝"
+      },
+      {
+        "text": "早安"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "3",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage3/thank.gif",
+    "correctAnswer": "謝謝",
+    "options": [
+      {
+        "text": "早安"
+      },
+      {
+        "text": "謝謝"
+      },
+      {
+        "text": "對不起"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "3",
+    "questionText": " 對不起",
+    "correctAnswer": "對不起",
+    "options": [
+      {
+        "text": "對不起",
+        "image": "../img/stage3/對不起.png"
+      },
+      {
+        "text": "早安",
+        "image": "../img/stage3/早安.png"
+      },
+      {
+        "text": "謝謝",
+        "image": "../img/stage3/謝謝.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "3",
+    "questionText": " 早安",
+    "correctAnswer": "早安",
+    "options": [
+      {
+        "text": "對不起",
+        "image": "../img/stage3/對不起.png"
+      },
+      {
+        "text": "早安",
+        "image": "../img/stage3/早安.png"
+      },
+      {
+        "text": "謝謝",
+        "image": "../img/stage3/謝謝.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "3",
+    "questionText": " 謝謝",
+    "correctAnswer": "謝謝",
+    "options": [
+      {
+        "text": "對不起",
+        "image": "../img/stage3/對不起.png"
+      },
+      {
+        "text": "早安",
+        "image": "../img/stage3/早安.png"
+      },
+      {
+        "text": "謝謝",
+        "image": "../img/stage3/謝謝.png"
+      }
+    ]
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "3",
+    "questionText": "手語實作",
+    "correctAnswer": "謝謝",
+    "targetWord": "謝謝"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "3",
+    "questionText": "手語實作",
+    "correctAnswer": "對不起",
+    "targetWord": "對不起"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "3",
+    "questionText": "手語實作",
+    "correctAnswer": "早安",
+    "targetWord": "早安"
+  },
+  {
+    "type": "gifSelect",
+    "stage": "4",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage4/work.gif",
+    "correctAnswer": "工作",
+    "options": [
+      {
+        "text": "玩"
+      },
+      {
+        "text": "工作"
+      },
+      {
+        "text": "讀書"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "4",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage4/play.gif",
+    "correctAnswer": "玩",
+    "options": [
+      {
+        "text": "讀書"
+      },
+      {
+        "text": "工作"
+      },
+      {
+        "text": "玩"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "4",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage4/study.gif",
+    "correctAnswer": "讀書",
+    "options": [
+      {
+        "text": "工作"
+      },
+      {
+        "text": "玩"
+      },
+      {
+        "text": "讀書"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "4",
+    "questionText": " 玩",
+    "correctAnswer": "玩",
+    "options": [
+      {
+        "text": "玩",
+        "image": "../img/stage4/玩.png"
+      },
+      {
+        "text": "讀書",
+        "image": "../img/stage4/讀書.png"
+      },
+      {
+        "text": "工作",
+        "image": "../img/stage4/工作.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "4",
+    "questionText": " 讀書",
+    "correctAnswer": "讀書",
+    "options": [
+      {
+        "text": "工作",
+        "image": "../img/stage4/工作.png"
+      },
+      {
+        "text": "讀書",
+        "image": "../img/stage4/讀書.png"
+      },
+      {
+        "text": "玩",
+        "image": "../img/stage4/玩.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "4",
+    "questionText": " 工作",
+    "correctAnswer": "工作",
+    "options": [
+      {
+        "text": "讀書",
+        "image": "../img/stage4/讀書.png"
+      },
+      {
+        "text": "玩",
+        "image": "../img/stage4/玩.png"
+      },
+      {
+        "text": "工作",
+        "image": "../img/stage4/工作.png"
+      }
+    ]
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "4",
+    "questionText": "手語實作",
+    "correctAnswer": "工作",
+    "targetWord": "工作"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "4",
+    "questionText": "手語實作",
+    "correctAnswer": "玩",
+    "targetWord": "玩"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "4",
+    "questionText": "手語實作",
+    "correctAnswer": "讀書",
+    "targetWord": "讀書"
+  },
+  {
+    "type": "gifSelect",
+    "stage": "5",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage5/toge.gif",
+    "correctAnswer": "一起",
+    "options": [
+      {
+        "text": "一起"
+      },
+      {
+        "text": "開心"
+      },
+      {
+        "text": "喜歡"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "5",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage5/like.gif",
+    "correctAnswer": "喜歡",
+    "options": [
+      {
+        "text": "喜歡"
+      },
+      {
+        "text": "一起"
+      },
+      {
+        "text": "開心"
+      }
+    ]
+  },
+  {
+    "type": "gifSelect",
+    "stage": "5",
+    "questionText": "根據動圖選擇正確的答案",
+    "mediaUrl": "../img/stage5/happy.gif",
+    "correctAnswer": "開心",
+    "options": [
+      {
+        "text": "喜歡"
+      },
+      {
+        "text": "開心"
+      },
+      {
+        "text": "一起"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "5",
+    "questionText": " 一起",
+    "correctAnswer": "一起",
+    "options": [
+      {
+        "text": "喜歡",
+        "image": "../img/stage5/喜歡.png"
+      },
+      {
+        "text": "開心",
+        "image": "../img/stage5/開心.png"
+      },
+      {
+        "text": "一起",
+        "image": "../img/stage5/一起.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "5",
+    "questionText": " 喜歡",
+    "correctAnswer": "喜歡",
+    "options": [
+      {
+        "text": "一起",
+        "image": "../img/stage5/一起.png"
+      },
+      {
+        "text": "開心",
+        "image": "../img/stage5/開心.png"
+      },
+      {
+        "text": "喜歡",
+        "image": "../img/stage5/喜歡.png"
+      }
+    ]
+  },
+  {
+    "type": "imageSelect",
+    "stage": "5",
+    "questionText": " 開心",
+    "correctAnswer": "開心",
+    "options": [
+      {
+        "text": "喜歡",
+        "image": "../img/stage5/喜歡.png"
+      },
+      {
+        "text": "一起",
+        "image": "../img/stage5/一起.png"
+      },
+      {
+        "text": "開心",
+        "image": "../img/stage5/開心.png"
+      }
+    ]
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "5",
+    "questionText": "手語實作",
+    "correctAnswer": "一起",
+    "targetWord": "一起"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "5",
+    "questionText": "手語實作",
+    "correctAnswer": "喜歡",
+    "targetWord": "喜歡"
+  },
+  {
+    "type": "signLanguageExam",
+    "stage": "5",
+    "questionText": "手語實作",
+    "correctAnswer": "開心",
+    "targetWord": "開心"
+  }
+]

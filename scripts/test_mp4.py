@@ -191,9 +191,14 @@ for hand in ['left', 'right']:
 mp_hands = mp.solutions.hands
 mp_drawing = mp.solutions.drawing_utils
 
+# 資料來源：有 video/ 就從影片擷取關鍵點；沒有 video/（例如從 GitHub 下載）就直接用 data/ 裡的 CSV
+from_csv = not os.path.isdir(video)
+source_folder = output_folder if from_csv else video
+print(f"資料來源: {source_folder}/")
+
 #  遍歷所有子資料夾（每個資料夾一個手語動作）
-for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(video)包含的文件或文件夹的名字的列表
-    label_path = os.path.join(video, label)#(2)連接一個或多個路徑段 videos/裡面的資料夾
+for label in os.listdir(source_folder): #(1)os.listdir用于返回指定的文件夹(video)包含的文件或文件夹的名字的列表
+    label_path = os.path.join(source_folder, label)#(2)連接一個或多個路徑段 videos/裡面的資料夾
     if not os.path.isdir(label_path):#os.path.isdir(path)如果 path 是一個已存在的目錄，則回傳 True
         continue
 
@@ -204,14 +209,19 @@ for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(vid
     os.makedirs(label_name_npy, exist_ok=True)
 
     for filename in os.listdir(label_path):#(1) videos/裡面的資料夾 裡面的檔案
-        if not filename.endswith(('.mp4', '.avi', '.mov','.png','.jpg', '.jpeg')):#用于判断字符串是否以指定后缀结尾
+        valid_ext = ('.csv',) if from_csv else ('.mp4', '.avi', '.mov','.png','.jpg', '.jpeg')
+        if not filename.lower().endswith(valid_ext):#用于判断字符串是否以指定后缀结尾
             continue
 
         #輸出CSV檔名用影片名
         output_csv = os.path.join(label_name,os.path.splitext(filename)[0] + ".csv")
         output_npy = os.path.join(label_name_npy,os.path.splitext(filename)[0] + ".npy")
         
-        if not os.path.exists(output_csv): #若之前已經跑過了就跳過   
+        if os.path.exists(output_npy): #npy 已產生過就跳過（要重新產生請先刪除 data_npy/）
+            print(f"skip: {filename}")
+            continue
+
+        if not os.path.exists(output_csv): #CSV 不存在才需要從影片擷取關鍵點
        
             print(f'use: {filename}')
 
@@ -308,12 +318,13 @@ for label in os.listdir(video): #(1)os.listdir用于返回指定的文件夹(vid
                         for lm in righthand:
                             row.extend(lm)
                         writer.writerow(row)#寫入
-        else:
-            print(f"skip: {filename}")
-            continue
-        is_image = os.path.splitext(filename)[1].lower() in ['.jpg', '.jpeg', '.png']
         #讀出絕對座標
         df = pd.read_csv(output_csv)
+        if from_csv:
+            # 照片產生的 CSV 每一幀都相同，照片不做時間拉伸/丟幀增強
+            is_image = len(df) == frame_len and (df.iloc[:, 1:].nunique() <= 1).all()
+        else:
+            is_image = os.path.splitext(filename)[1].lower() in ['.jpg', '.jpeg', '.png']
         left_hand = df.iloc[:,1:64].to_numpy()#all row的1-63col
         right_hand = df.iloc[:,64:].to_numpy()#64-最後 col
         both_hand = np.concatenate([left_hand, right_hand], axis=1)

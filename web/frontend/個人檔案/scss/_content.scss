@@ -1,0 +1,28 @@
+.content{
+
+    #persondata{
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 30px;
+        padding-bottom: 30px;
+
+        .col-4{
+            margin-left: 5px;
+            margin-right: 5px;
+
+        }
+    }
+
+    h4{
+        margin-left: 20px;
+        font-size: 1.5rem;
+    }
+    h5{
+        margin-left: 80px;
+        font-size: 1rem;
+    }
+    .progress{
+        max-width: 90%;  /* 限制最大寬度，讓它變短 */
+        margin: 0 auto;  /* 讓變短後的進度條水平置中 */
+    }
+}

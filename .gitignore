@@ -20,3 +20,9 @@ __pycache__/
 *.pyc
 *.zip
 ~$*
+
+# ===== 網站 =====
+web/backend/node_modules/
+web/backend/public/uploads/*
+!web/backend/public/uploads/.gitkeep
+.env
